@@ -54,13 +54,24 @@ alias gd='git diff'
 alias gl='git log --graph --decorate --oneline --all'
 alias v='nvim'
 
-if command -v eza >/dev/null 2>&1; then
-  alias ls='eza --group-directories-first --icons=auto'
-  alias ll='eza --long --all --git --group-directories-first --icons=auto'
-  alias tree='eza --tree --group-directories-first --icons=auto'
+# The Claude desktop Terminal panel has no Nerd Font, so use plain symbols there.
+if [[ "$TERM_PROGRAM" == "claude-desktop" ]]; then
+  _eza_icons='--icons=never'
+  export STARSHIP_CONFIG="$HOME/Desktop/config/starship-plain.toml"
 else
+  _eza_icons='--icons=auto'
+fi
+
+if command -v eza >/dev/null 2>&1; then
+  alias ls="eza --group-directories-first $_eza_icons"
+  alias la="eza --all --group-directories-first $_eza_icons"
+  alias ll="eza --long --all --git --group-directories-first $_eza_icons"
+  alias tree="eza --tree --group-directories-first $_eza_icons"
+else
+  alias la='ls -A'
   alias ll='ls -lah'
 fi
+unset _eza_icons
 
 command -v bat >/dev/null 2>&1 && alias cat='bat --paging=never'
 
