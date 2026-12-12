@@ -1,5 +1,6 @@
 -- Enable LSP servers
 vim.lsp.enable({
+	"dartls",
 	"ts_ls",
 	"lua_ls",
 	"eslint",
